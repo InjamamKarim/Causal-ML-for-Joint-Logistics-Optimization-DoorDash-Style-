@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-logistics-opt"
+version = "0.1.0"
+description = "Causal ML (R-Learner + LightGBM + Softplus) for Joint Logistics Supply & Assignment Optimization (DoorDash-Style)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

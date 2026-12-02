@@ -1,0 +1,91 @@
+{
+  "tuned_lgb_params": {
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "feature_fraction": 0.8,
+    "min_data_in_leaf": 80,
+    "n_estimators": 200
+  },
+  "confounding_comparison": {
+    "rct_cate_rmse": 0.19899641216743,
+    "observational_cate_rmse": 1.4978294115836814
+  },
+  "qini_auuc": {
+    "qini": 0.19104709224295793,
+    "qini_ci_low": 0.13241925942231975,
+    "qini_ci_high": 0.261814094898584,
+    "auuc": 0.691047060992958,
+    "auuc_ci_low": 0.6324192281723198,
+    "auuc_ci_high": 0.7618140636485841
+  },
+  "permutation_placebo_test": {
+    "observed_qini": 0.13698560559555137,
+    "null_qini_mean": 0.024640020786858913,
+    "observed_tau_std": 1.1954760118201142,
+    "null_tau_std_mean": 1.0586656862952104,
+    "p_value": 0.047619047619047616,
+    "passed": true
+  },
+  "negative_control_test": {
+    "mean_estimated_effect": -0.0006678463258101095,
+    "std_error": 0.001632614631186979,
+    "normalized_effect": 0.00016013075777775827,
+    "passed": true
+  },
+  "dowhy_refutation": {
+    "treatment": "peak_pay",
+    "outcome": "delivery_duration",
+    "estimated_ate": -0.692151461341588,
+    "placebo_treatment_refuter": {
+      "estimated_effect": -0.692151461341588,
+      "new_effect": -0.0031501086059705584,
+      "p_value": 0.48361630039154724,
+      "passed": true
+    },
+    "random_common_cause": {
+      "estimated_effect": -0.692151461341588,
+      "new_effect": -0.6923067943693357,
+      "p_value": 0.4469079995747278,
+      "passed": true
+    }
+  },
+  "policy_simulation": {
+    "sla_cap_minutes": 34.0,
+    "causal_milp": {
+      "mean_duration": 31.0260627284711,
+      "mean_cost": 10.287288043475627,
+      "mean_peak_pay": 2.414,
+      "mean_batch_rate": 0.1
+    },
+    "constant_effect_milp": {
+      "mean_duration": 30.519563783242877,
+      "mean_cost": 12.124176789532045,
+      "mean_peak_pay": 4.0,
+      "mean_batch_rate": 0.1
+    },
+    "legacy_heuristic": {
+      "mean_duration": 38.223620867956384,
+      "mean_cost": 6.116308883048785,
+      "mean_peak_pay": 1.876,
+      "mean_batch_rate": 0.3392
+    },
+    "paired_bootstrap_vs_constant": {
+      "mean_cost_diff": -1.8368887460564178,
+      "cost_diff_ci_low": -2.0054387434049588,
+      "cost_diff_ci_high": -1.674261265240276,
+      "p_value_cost": 0.0,
+      "mean_duration_diff": 0.5064989452282255,
+      "duration_diff_ci_low": 0.4596214857121424,
+      "duration_diff_ci_high": 0.5555831572913555
+    },
+    "paired_bootstrap_vs_legacy": {
+      "mean_cost_diff": 4.170979160426841,
+      "cost_diff_ci_low": 3.9990791686153413,
+      "cost_diff_ci_high": 4.374787992131059,
+      "p_value_cost": 0.0,
+      "mean_duration_diff": -7.197558139485288,
+      "duration_diff_ci_low": -7.501209693144337,
+      "duration_diff_ci_high": -6.933036156525203
+    }
+  }
+}

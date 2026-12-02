@@ -1,0 +1,38 @@
+seed: 42
+
+data:
+  n_ab_units: 8000
+  n_switchback_units: 6000
+  n_obs_units: 6000
+  n_holdout_rct_units: 4000
+  peak_pay_levels: [0.0, 1.0, 2.0, 3.0, 4.0]
+  batch_rate_levels: [0.1, 0.2, 0.3, 0.4, 0.5]
+  switchback_clusters: 200
+  carryover_strength: 0.15
+
+model:
+  n_folds: 5
+  softplus_beta: 1.0
+  enforce_non_negative: true
+  default_lgb_params:
+    num_leaves: 31
+    learning_rate: 0.05
+    feature_fraction: 0.8
+    min_data_in_leaf: 80
+    n_estimators: 200
+    verbose: -1
+
+tuning:
+  enabled: true
+  n_trials: 100
+  timeout_seconds: 180
+
+evaluation:
+  n_bootstrap: 1000
+  n_permutations: 100
+  alpha: 0.05
+
+optimization:
+  max_avg_delivery_duration_delta: 2.0
+  total_incentive_budget_per_unit: 2.5
+  sla_duration_cap_minutes: 34.0
